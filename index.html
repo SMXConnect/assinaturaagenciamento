@@ -36,6 +36,9 @@
   <label for="cargo">Cargo em Inglês:</label>
   <input type="text" id="cargo" placeholder="Ex: Sales Executive" />
 
+  <label for="ramal">Ramal (opcional):</label>
+  <input type="text" id="ramal" placeholder="Ex: 5519" inputmode="numeric" />
+
   <label for="temWhatsapp">Possuo WhatsApp corporativo?</label>
   <select id="temWhatsapp" onchange="toggleWhatsappCampo()">
     <option value="nao">Não</option>
@@ -79,6 +82,7 @@
       const temWhatsapp = document.getElementById("temWhatsapp").value === "sim";
       let whatsappRaw = temWhatsapp ? document.getElementById("whatsapp").value.trim().replace(/\D/g, '') : "";
       let whatsappDisplay = "";
+      const ramal = document.getElementById("ramal").value.replace(/\D/g, '');
 
       if (!nome || !cargo) {
         alert("Preencha o nome e o cargo.");
@@ -117,7 +121,7 @@
                     <img src="${BASE_ASSETS}telefone.png" width="13" style="display:block;">
                   </td>
                   <td style="vertical-align:middle;">
-                    <a href="tel:+554730835500" style="color:#000; text-decoration:none;">+55 47 3083-5500</a>
+                    <a href="tel:+554730835500${ramal ? ',' + ramal : ''}" style="color:#000; text-decoration:none;">+55 47 3083-5500${ramal ? ' ext. ' + ramal : ''}</a>
                   </td>
                 </tr>
                 ${whatsappRaw ? `
