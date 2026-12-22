@@ -36,7 +36,7 @@
   <label for="cargo">Cargo em Inglês:</label>
   <input type="text" id="cargo" placeholder="Ex: Sales Executive" />
 
-  <label for="ramal">Ramal (opcional):</label>
+  <label for="ramal">Ramal:</label>
   <input type="text" id="ramal" placeholder="Ex: 5519" inputmode="numeric" />
 
   <label for="temWhatsapp">Possuo WhatsApp corporativo?</label>
@@ -84,8 +84,10 @@
       let whatsappDisplay = "";
       const ramal = document.getElementById("ramal").value.replace(/\D/g, '');
 
-      if (!nome || !cargo) {
-        alert("Preencha o nome e o cargo.");
+      if (!nome || !cargo || !ramal) {
+        alert("Preencha o nome, o cargo e o ramal.");
+        document.getElementById("assinatura").innerHTML = "";
+        document.getElementById("copiarBtn").style.display = "none";
         return;
       }
 
@@ -112,8 +114,8 @@
             <td style="padding-left:16px; border-left:2px solid #005BA8;" valign="top">
               <h2 style="color:#000; margin:0; font-size:12pt;">${nome}</h2>
               <div style="font-size:10pt; color:#000;">${cargo}</div>
-              <table cellpadding="0" cellspacing="0" border="0" width="275" style="margin:6px 0; border-collapse:collapse;">
-                <tr><td height="1" style="background-color:#005BA8;"></td></tr>
+              <table cellpadding="0" cellspacing="0" border="0" width="275" style="margin-top:6px; border-collapse:collapse;">
+                <tr><td style="border-top:1px solid #005BA8; font-size:1px; line-height:6px;">&nbsp;</td></tr>
               </table>
               <table cellpadding="0" cellspacing="0" border="0" width="300" style="font-size:10pt;">
               <tr>
@@ -121,7 +123,7 @@
                     <img src="${BASE_ASSETS}telefone.png" width="13" style="display:block;">
                   </td>
                   <td style="vertical-align:middle;">
-                    <a href="tel:+554730835500${ramal ? ',' + ramal : ''}" style="color:#000; text-decoration:none;">+55 47 3083-5500${ramal ? ' ext. ' + ramal : ''}</a>
+                    <a href="tel:+554730835500,${ramal}" style="color:#000; text-decoration:none;">+55 47 3083-5500 ext. ${ramal}</a>
                   </td>
                 </tr>
                 ${whatsappRaw ? `
